@@ -3,7 +3,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Bash](https://img.shields.io/badge/Bash-script-121011?logo=gnubash&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-auditoría-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-3.1-blue)
 
 **DockerAuditor** es una herramienta de auditoría forense y de seguridad para entornos Docker, escrita en Bash.
 
