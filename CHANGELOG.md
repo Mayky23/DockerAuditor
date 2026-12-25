@@ -2,6 +2,15 @@
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [3.2] - 2026-12-25
+
+### Añadido
+- Se avisa también al montar `/var`, `/var/lib` o `/home` enteros, y carpetas con credenciales: `.ssh`, `.gnupg`, `.aws`, `.kube` y `.docker`.
+- Pruebas en `tests/`, con contenedores inseguros creados a propósito.
+
+### Corregido
+- Una variable como `API_KEY=`, sin valor, ya no se notifica como posible secreto.
+
 ## [3.1] - 2026-10-04
 
 Este archivo empieza en la versión 3.1. Qué incluye:
@@ -23,4 +32,5 @@ Sus cambios están en el [historial de commits](https://github.com/Mayky23/Docke
 | 1.1 | 2025-03-09 |
 | 1.0 | 2025-03-09 |
 
+[3.2]: https://github.com/Mayky23/DockerAuditor/releases/tag/v3.2.0
 [3.1]: https://github.com/Mayky23/DockerAuditor/releases/tag/v3.1.0

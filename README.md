@@ -3,7 +3,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Bash](https://img.shields.io/badge/Bash-script-121011?logo=gnubash&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-auditoría-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/version-3.1-blue)
+![Version](https://img.shields.io/badge/version-3.2-blue)
 
 **DockerAuditor** es una herramienta de auditoría forense y de seguridad para entornos Docker, escrita en Bash.
 
@@ -174,6 +174,15 @@ Al principio de `DockerAuditor.sh` hay varias constantes que se pueden editar:
 | `HADOLINT_VERSION`, `TRIVY_VERSION` | `2.15.1`, `0.75.0` | Versiones que se instalan |
 
 Si cambias `HADOLINT_VERSION` o `TRIVY_VERSION`, actualiza también su SHA-256 en `TOOL_SHA256`. Si no coincide, la descarga se rechaza.
+
+## 🧪 Pruebas
+
+```bash
+sudo apt install bats
+bats tests/
+```
+
+Necesitan un daemon de Docker. Crean una imagen vacía y tres contenedores que nunca se arrancan, los auditan y lo borran todo al terminar.
 
 ---
 

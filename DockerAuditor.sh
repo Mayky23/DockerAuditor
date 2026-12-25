@@ -30,7 +30,7 @@ umask 077
 
 # --- Configuración -----------------------------------------------------------
 
-readonly VERSION="3.1"
+readonly VERSION="3.2"
 readonly LOG_TAIL=1000        # líneas de log que se guardan por contenedor
 readonly EVENTS_SINCE="24h"   # antigüedad de los eventos del daemon que se recopilan
 readonly SEARCH_DEPTH=3       # profundidad al buscar Dockerfile/compose en el proyecto
@@ -94,8 +94,8 @@ logdriver={{json .HostConfig.LogConfig.Type}}
 msrc={{json .Source}}
 mdst={{json .Destination}}
 {{end}}{{range $p, $b := .HostConfig.PortBindings}}{{range $b}}port={{$p}} {{json .HostIp}} {{json .HostPort}}
-{{end}}{{end}}{{range .Config.Env}}env={{json (index (split . "=") 0)}}
-{{end}}'
+{{end}}{{end}}{{range .Config.Env}}{{$v := split . "="}}{{if gt (len $v) 1}}{{if or (gt (len $v) 2) (ne (index $v 1) "")}}env={{json (index $v 0)}}
+{{end}}{{end}}{{end}}'
 
 readonly IMAGE_FMT='tags={{json .RepoTags}}
 created={{json .Created}}
@@ -1038,6 +1038,11 @@ check_container() {
             esac
         fi
         sensitive=""
+        # Carpetas que contienen a las anteriores, y credenciales del usuario.
+        case $src in
+            /var | /var/lib | /home) sensitive=$src ;;
+            */.ssh | */.ssh/* | */.gnupg | */.gnupg/* | */.aws | */.aws/* | */.kube | */.kube/* | */.docker | */.docker/*) sensitive=$src ;;
+        esac
         for p in /etc /proc /sys /boot /dev /root /usr /bin /sbin /lib /lib64 /var/lib/docker /var/lib/containerd /var/lib/kubelet; do
             if [[ $src == "$p" || $src == "$p"/* ]]; then
                 sensitive=$p
